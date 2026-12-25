@@ -30,7 +30,7 @@ serde_json = "1"
 
 # Postgres. Runtime queries (not the `query!` macros) so we don't need
 # DATABASE_URL at compile time and the crate builds on any host.
-sqlx = { version = "0.9",default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "macros", "chrono"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "macros", "chrono"] }
 
 # Time — chrono integrates with sqlx for TIMESTAMPTZ columns.
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
