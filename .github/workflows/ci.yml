@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         # Let pnpm read version from package.json's packageManager field.
         # No explicit 'version' here — avoids the "Multiple versions of
         # pnpm specified" error when packageManager drifts ahead.
