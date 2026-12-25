@@ -69,7 +69,7 @@ sd-notify = "0.4"
 sha2 = "0.10"
 # HMAC for webhook signature verification (load-watchdog). Pairs with the
 # existing sha2 crate.
-hmac = "0.12"
+hmac = "0.13"
 
 
 # RIPEMD-160 — second leg of hash160 (RIPEMD160(SHA256(x))). Used by the
