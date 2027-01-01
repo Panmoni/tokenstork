@@ -19,7 +19,7 @@
 	// hydrates everything from the session row.
 
 	import { goto } from '$app/navigation';
-	import { dev } from '$app/environment';
+	import { dev } from '$app/env';
 	import type { BcmrPublishSession } from '$lib/server/bcmrPublishSessions';
 	import type { WalletUtxo } from '$lib/server/walletUtxos';
 	import type { TxReadinessReport } from '$lib/client/txReadiness';

@@ -18,7 +18,7 @@
 // Rate limiters and audit logs use this; authentication never trusts
 // headers (the cookie is the only auth carrier).
 
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 // Cloudflare's published IPv4 + IPv6 egress ranges. Refresh from
 // https://www.cloudflare.com/ips/ when the list changes; CF is generally

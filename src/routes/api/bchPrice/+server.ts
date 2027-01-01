@@ -13,9 +13,9 @@
 // once we've fetched a price even once, an upstream outage keeps serving
 // the last good value instead of a zero.
 
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { json } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { timedFetch } from '$lib/server/fetch';
 import type { RequestHandler } from './$types';
 

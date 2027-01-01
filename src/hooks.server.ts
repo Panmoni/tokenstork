@@ -5,10 +5,12 @@
 //      session, and attach `event.locals.user` so loaders + endpoints
 //      can render logged-in state without re-querying.
 //   2. Enforce a same-origin Origin / Referer check on every
-//      state-changing /api/** request. SvelteKit's built-in
-//      `csrf.checkOrigin` only blocks cross-site POSTs whose
-//      Content-Type is form-encoded / multipart / text-plain — JSON
-//      POSTs (which most of /api/** speaks) bypass that gate. This
+//      state-changing /api/** request. SvelteKit's built-in CSRF
+//      check only blocks cross-site requests whose Content-Type is
+//      form-encoded / multipart / text-plain / missing — JSON POSTs
+//      (which most of /api/** speaks) bypass that gate. It runs before
+//      this hook and only trusts our own origin, so the extra origins
+//      allowed below must send a JSON Content-Type. This
 //      hook closes the gap so a same-site XSS sink anywhere on the
 //      origin can't trigger arbitrary mint broadcasts / votes /
 //      reports / logouts as the victim.
@@ -18,10 +20,10 @@
 // authenticated reads no longer take a row lock per request — a flood of
 // stolen-cookie reads can't tip the pool.
 
-import { error, type Handle } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
-import { dev } from '$app/environment';
-import { env } from '$env/dynamic/private';
+import { error } from '@sveltejs/kit';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
+import { dev } from '$app/env';
+import * as env from '$app/env/private';
 import { SESSION_COOKIE_NAME } from '$lib/server/auth';
 import { findActiveSession } from '$lib/server/auth-db';
 import { paraglideMiddleware } from '$lib/paraglide/server';
@@ -79,18 +81,18 @@ function isSameSiteOrAllowed(request: Request, selfOrigin: string): boolean {
 }
 
 // Paraglide i18n middleware. Detects the locale (URL prefix → cookie →
-// Accept-Language → base), localizes `event.request` so loaders/endpoints see
-// the de-localized URL, and stamps `<html lang dir>` via the app.html
+// Accept-Language → base) and stamps `<html lang dir>` via the app.html
 // placeholders. Runs FIRST in the sequence so the locale is resolved before
-// the app handle does its session + cache work.
+// the app handle does its session + cache work. Routing de-localizes the URL
+// in `reroute` (hooks.ts); `event.request` is read-only in kit 3 and keeps
+// the localized URL, so de-localize anything derived from `event.request.url`.
 const paraglideHandle: Handle = ({ event, resolve }) =>
-	paraglideMiddleware(event.request, ({ request: localizedRequest, locale }) => {
-		event.request = localizedRequest;
-		return resolve(event, {
+	paraglideMiddleware(event.request, ({ locale }) =>
+		resolve(event, {
 			transformPageChunk: ({ html }) =>
 				html.replace('%lang%', locale).replace('%dir%', getTextDirection(locale))
-		});
-	});
+		})
+	);
 
 const appHandle: Handle = async ({ event, resolve }) => {
 	// Locale prefixes (`/es/mint`) must be stripped before any pathname-based

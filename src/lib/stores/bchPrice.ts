@@ -3,7 +3,7 @@
 // error, refetch }.
 
 import { writable, type Readable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export interface BchPriceState {
 	bchPrice: number | null;

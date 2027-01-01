@@ -78,11 +78,11 @@ onDestroy(() => {
 	const onlyTapswap = $derived(page.url.searchParams.get('tapswap') === '1');
 	const onlyFex = $derived(page.url.searchParams.get('fex') === '1');
 	function navigateWith(mutate: (params: URLSearchParams) => void) {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.search);
 		mutate(params);
 		const qs = params.toString();
 		const url = qs ? `${page.url.pathname}?${qs}` : page.url.pathname;
-		goto(url, { keepFocus: true, noScroll: true, invalidateAll: true });
+		goto(url, { reset: false, refreshAll: true });
 	}
 
 	function pushParam(key: string, value: string | null) {

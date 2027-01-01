@@ -20,7 +20,7 @@
 
 import { promises as fs } from 'node:fs';
 import { join } from 'node:path';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { query, bytesFromHex, hexFromBytes } from './db';
 import type { IconState, OperatorBlockReason } from '$lib/iconModeration';
 
