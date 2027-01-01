@@ -42,7 +42,10 @@ export default defineConfig({
 			// `$app/env`, so the Footer (and anything else) can render
 			// the canonical app version without a hardcoded literal.
 			version: {
-				name: pkg.version
+				name: pkg.version,
+				// Kit 3 polls version.json hourly by default. Nothing here reads
+				// `updated`, so keep polling off.
+				pollInterval: 0
 			},
 			// Content Security Policy. Nonce mode makes SvelteKit stamp a
 			// per-response `nonce-...` onto every inline script it emits AND

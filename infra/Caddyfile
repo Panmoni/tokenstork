@@ -67,7 +67,7 @@ tokenstork.com {
 		X-Frame-Options "DENY"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		# Content-Security-Policy lives in svelte.config.js (kit.csp,
+		# Content-Security-Policy lives in vite.config.ts (sveltekit csp,
 		# mode: 'hash'). SvelteKit emits a `<meta http-equiv>` tag with
 		# SHA-256 hashes of its own inline hydration script in every SSR
 		# response. Setting a CSP header here too would intersect with
