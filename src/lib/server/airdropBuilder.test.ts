@@ -21,6 +21,7 @@ const SENDER_HASH = 'ff'.repeat(20);
 const MAX_TX_BYTES = 100_000;
 // Schnorr P2PKH unlocking script: two pushes, 65-byte signature + 33-byte key.
 const SCHNORR_UNLOCK_BYTES = 100;
+const MAX_FOLDED_DUST = 545;
 
 const address = (hash: string) =>
 	encodeCashAddress({ prefix: 'bitcoincash', type: 'p2pkh', payload: hexToBin(hash) }).address;
@@ -106,6 +107,7 @@ function buildAndCheck(total: bigint, split: SplitResult, wallet: WalletUtxo[]) 
 	assert.equal(satsIn - satsOut, BigInt(build.feeSats));
 	const signedBytes = build.unsignedTxHex.length / 2 + tx.inputs.length * SCHNORR_UNLOCK_BYTES;
 	assert.ok(build.feeSats >= signedBytes, 'fee pays at least 1 sat per signed byte');
+	assert.ok(build.feeSats <= 2 * signedBytes + MAX_FOLDED_DUST, 'fee is not inflated');
 	return { build, tx, spent, signedBytes };
 }
 

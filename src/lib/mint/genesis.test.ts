@@ -17,6 +17,7 @@ const LOCK = `76a914${KEY_HASH}88ac`;
 const MAX_SUPPLY = 9223372036854775807n;
 // Schnorr P2PKH unlocking script: two pushes, 65-byte signature + 33-byte key.
 const SCHNORR_UNLOCK_BYTES = 100;
+const MAX_FOLDED_DUST = 545;
 
 function address(type: 'p2pkh' | 'p2pkhWithTokens' = 'p2pkh'): string {
 	return encodeCashAddress({
@@ -54,16 +55,19 @@ function buildAndCheck(s: GenesisSpec) {
 	assert.equal(tx.inputs[0].outpointIndex, 0);
 	assert.ok(tx.inputs.every((i) => i.unlockingBytecode.length === 0), 'unsigned');
 	// On the wire: version, input count, txid, vout; then 0xef and the category.
-	assert.ok(build.unsignedTxHex.startsWith(`0200000001${TXID_WIRE}00000000`));
+	const inputCount = tx.inputs.length.toString(16).padStart(2, '0');
+	assert.ok(build.unsignedTxHex.startsWith(`02000000${inputCount}${TXID_WIRE}00000000`));
 	assert.ok(build.unsignedTxHex.includes(`ef${TXID_WIRE}`));
 
 	assert.ok(tx.outputs.every((o) => binToHex(o.lockingBytecode) === LOCK));
 	assert.ok(rest.every((o) => o.token === undefined), 'only output 0 carries tokens');
 
 	const outSats = tx.outputs.reduce((sum, o) => sum + o.valueSatoshis, 0n);
-	assert.equal(BigInt(s.outpointSatoshis) - outSats, BigInt(build.feeSats));
-	const signedBytes = build.unsignedTxHex.length / 2 + SCHNORR_UNLOCK_BYTES;
+	const extraSats = (s.extraInputs ?? []).reduce((sum, i) => sum + i.valueSats, 0);
+	assert.equal(BigInt(s.outpointSatoshis + extraSats) - outSats, BigInt(build.feeSats));
+	const signedBytes = build.unsignedTxHex.length / 2 + tx.inputs.length * SCHNORR_UNLOCK_BYTES;
 	assert.ok(build.feeSats >= signedBytes, 'fee pays at least 1 sat per signed byte');
+	assert.ok(build.feeSats <= 2 * signedBytes + MAX_FOLDED_DUST, 'fee is not inflated');
 	return { build, tx, genesis };
 }
 
@@ -114,14 +118,12 @@ test('a token-aware recipient address gives the same locking script', () => {
 
 test('extra inputs add to the change and never move the category', () => {
 	const extra = { txid: '77'.repeat(32), vout: 3, valueSats: 50_000 };
-	const build = buildGenesisTx(
+	const { build, tx } = buildAndCheck(
 		spec({ outpointSatoshis: 1000, supply: 1n, extraInputs: [extra] })
 	);
-	const tx = decode(build.unsignedTxHex);
 	assert.equal(tx.inputs.length, 2);
 	assert.equal(binToHex(tx.inputs[1].outpointTransactionHash), extra.txid);
 	assert.equal(tx.inputs[1].outpointIndex, 3);
-	assert.equal(binToHex(tx.outputs[0].token!.category), TXID);
 	assert.equal(build.changeSats, 51_000 - 1000 - build.feeSats);
 	assert.equal(tx.outputs[1].valueSatoshis, BigInt(build.changeSats));
 });
