@@ -57,10 +57,11 @@ For worker development (the Rust `workers/` crate) you will additionally need `B
 
 ## Before opening a PR
 
-Run both of these and make sure they pass:
+Run these and make sure they pass:
 
 ```
 pnpm run check        # svelte-check + tsc
+pnpm run test         # unit tests
 pnpm run build        # production build
 ```
 

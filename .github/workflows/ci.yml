@@ -2,9 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
 
 # Cancel in-progress runs on the same branch/PR when a new push arrives.
 concurrency:
@@ -32,3 +30,5 @@ jobs:
       - run: pnpm typecheck
 
       - run: pnpm check
+
+      - run: pnpm test

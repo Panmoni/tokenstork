@@ -15,6 +15,7 @@
     "start": "node build",
     "paraglide:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide",
     "check": "npm run paraglide:compile && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "tsx --test \"src/**/*.test.ts\"",
     "db:init": "psql \"$DATABASE_URL\" -f db/schema.sql",
     "sync:leaderboards": "tsx scripts/snapshot-leaderboards.ts",
     "typecheck": "tsc --noEmit --project scripts/tsconfig.json"
