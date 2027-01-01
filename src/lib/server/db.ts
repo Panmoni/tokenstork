@@ -4,7 +4,7 @@
 // pages/api/* — the port is a 1:1 copy rather than a rewrite.
 
 import pg from 'pg';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 type Pool = pg.Pool;
 type PoolClient = pg.PoolClient;

@@ -13,7 +13,7 @@
 // operator can triage via psql. This module never throws; callers invoke
 // it as `void dispatchReportAlert(...)` and move on.
 
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { createHmac } from 'node:crypto';
 import { REPORT_REASON_LABELS } from '$lib/moderation';
 

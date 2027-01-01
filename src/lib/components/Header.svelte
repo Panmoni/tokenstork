@@ -86,7 +86,12 @@
 
 	async function logout() {
 		try {
-			await fetch('/api/auth/logout', { method: 'POST' });
+			// The JSON Content-Type matters even with no body: kit's CSRF check
+			// rejects untyped POSTs from EXTRA_ALLOWED_ORIGINS hosts.
+			await fetch('/api/auth/logout', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' }
+			});
 		} catch {
 			// Even if the server call failed, the cookie is single-use and
 			// expires; we can fail gracefully on the client.

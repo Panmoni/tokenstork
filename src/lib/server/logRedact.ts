@@ -10,7 +10,7 @@
 //      breach can't link a user across the corpus.
 
 import { createHmac } from 'node:crypto';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 // Server-side HMAC key used to tag cashaddrs (and other moderately-
 // sensitive identifiers) in logs. The default is a known non-secret

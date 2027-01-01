@@ -16,7 +16,7 @@
 // i.e. it ALWAYS carries the `bitcoincash:` prefix. Entries here MUST be
 // in that same full prefixed form or they will never match.
 
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 // Primary operator wallet. Full `bitcoincash:` form to match
 // locals.user.cashaddr exactly.

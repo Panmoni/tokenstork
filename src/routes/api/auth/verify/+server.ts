@@ -10,7 +10,7 @@
 // signature" without trying again. Reduces oracle surface for any future
 // brute-force attempt against the recovery primitive.
 
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { error, json } from '@sveltejs/kit';
 import { SESSION_COOKIE_NAME, verifySignedMessage } from '$lib/server/auth';
 import {

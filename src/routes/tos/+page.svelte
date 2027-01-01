@@ -10,7 +10,7 @@
 	// on the wrong page) instead of /privacy.
 	onMount(() => {
 		const target = window.location.hash === '#privacy' ? '/privacy' : '/terms';
-		goto(target, { replaceState: true });
+		goto(target, { replace: true });
 	});
 </script>
 

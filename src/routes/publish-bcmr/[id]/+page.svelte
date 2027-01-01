@@ -19,7 +19,7 @@
 	// hydrates everything from the session row.
 
 	import { goto } from '$app/navigation';
-	import { dev } from '$app/environment';
+	import { dev } from '$app/env';
 	import type { BcmrPublishSession } from '$lib/server/bcmrPublishSessions';
 	import type { WalletUtxo } from '$lib/server/walletUtxos';
 	import type { TxReadinessReport } from '$lib/client/txReadiness';
@@ -228,7 +228,9 @@
 		canonicalJson = null;
 		try {
 			const res = await fetch(`/api/bcmr/sessions/${session.id}/canonicalize`, {
-				method: 'POST'
+				method: 'POST',
+				// Needed on every bodiless POST here — see logout() in Header.svelte.
+				headers: { 'content-type': 'application/json' }
 			});
 			if (!res.ok) {
 				const body = (await res.json().catch(() => ({}))) as { message?: string };
@@ -353,7 +355,8 @@
 		submittingBackup = true;
 		try {
 			const res = await fetch(`/api/bcmr/sessions/${session.id}/submit-backup`, {
-				method: 'POST'
+				method: 'POST',
+				headers: { 'content-type': 'application/json' }
 			});
 			if (res.ok) {
 				submitBackupResult = { ok: true };
@@ -379,7 +382,8 @@
 		buildTxError = null;
 		try {
 			const res = await fetch(`/api/bcmr/sessions/${session.id}/build-tx`, {
-				method: 'POST'
+				method: 'POST',
+				headers: { 'content-type': 'application/json' }
 			});
 			if (!res.ok) {
 				const body = (await res.json().catch(() => ({}))) as { message?: string };
@@ -534,7 +538,8 @@
 		try {
 			// 1. Build the unsigned tx server-side.
 			const buildRes = await fetch(`/api/bcmr/sessions/${session.id}/build-tx`, {
-				method: 'POST'
+				method: 'POST',
+				headers: { 'content-type': 'application/json' }
 			});
 			if (!buildRes.ok) {
 				const errBody = (await buildRes.json().catch(() => ({}))) as { message?: string };

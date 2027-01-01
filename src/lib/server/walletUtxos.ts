@@ -9,7 +9,7 @@
 // output must be visible at chunk K+1's build time, before K confirms in a
 // block.
 
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { cashAddressToLockingBytecode } from '@bitauth/libauth';
 import { query, hexFromBytes } from './db';
 import {

@@ -3,7 +3,7 @@
 // (darkMode: 'class') and `data-theme` for any non-Tailwind consumers.
 
 import { get, writable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export type Theme = 'light' | 'dark';
 

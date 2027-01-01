@@ -4,7 +4,7 @@
 
 	// Edit `lastUpdated` whenever processors, cookies, or data flows change —
 	// not for cosmetic edits. The processor list below must match what the
-	// CSP in svelte.config.js actually allows; if you add or remove a third-
+	// CSP in vite.config.ts actually allows; if you add or remove a third-
 	// party endpoint there, mirror the change here.
 	const lastUpdated = '26 Apr 2026';
 

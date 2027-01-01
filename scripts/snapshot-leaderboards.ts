@@ -11,7 +11,7 @@
 // Mirrors the per-vote contribution math from
 // `src/lib/server/votes.ts` (VOTE_TENURE_CTE_BODY +
 // VOTE_CONTRIBUTION_SQL). Kept inline because this script lives outside
-// the SvelteKit module graph and can't import `$env/dynamic/private`.
+// the SvelteKit module graph and can't import `$app/env/private`.
 //
 // Usage:
 //   pnpm run sync:leaderboards

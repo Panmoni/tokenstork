@@ -9,7 +9,7 @@
 // Not Svelte state — these are plain async functions that return promises.
 
 import { wcSession } from './wc-session';
-import { env as publicEnv } from '$env/dynamic/public';
+import * as publicEnv from '$app/env/public';
 import { decodeTransaction, hexToBin, stringify } from '@bitauth/libauth';
 
 /** Full session bundle returned by connectWallet. */

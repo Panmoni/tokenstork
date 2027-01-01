@@ -46,6 +46,8 @@ Optional environment variables (all read by the app; all safe to leave unset):
 - `FEAR_AND_GREED_API_KEY` — unlocks `/api/fearAndGreed`.
 - `PUBLIC_WALLETCONNECT_PROJECT_ID` — required for the wallet-login + airdrop wizard's WalletConnect v2 flow. Get one from <https://cloud.walletconnect.com>; the app falls back to the paste-signed-hex flow if absent, which is fine for non-airdrop development.
 
+Declare any new variable in [src/env.ts](src/env.ts) and import it from `$app/env/private` or `$app/env/public`; SvelteKit 3 does not expose undeclared ones.
+
 The airdrop wizard + mint broadcast paths additionally need a reachable BCH node + BlockBook indexer:
 
 - `BCHN_RPC_URL` (default `http://127.0.0.1:8332`) + `BCHN_RPC_AUTH` (`user:password`) — used by `/api/mint/broadcast` and `/api/airdrops/[id]/broadcast` to forward signed txs to BCHN's `sendrawtransaction`.

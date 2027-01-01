@@ -20,7 +20,7 @@
    makes the wrapper div invisible to layout — the children participate
    directly in the body's flex/grid context. Lives in CSS instead of an
    inline `style=""` attribute on app.html so we can drop
-   `'unsafe-inline'` from `style-src` in svelte.config.js. */
+   `'unsafe-inline'` from `style-src` in vite.config.ts. */
 .sk-body-wrap {
 	display: contents;
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto, invalidateAll } from '$app/navigation';
-	import { env as publicEnv } from '$env/dynamic/public';
+	import * as publicEnv from '$app/env/public';
 	import { wcSession } from '$lib/client/wc-session';
 	import * as m from '$lib/paraglide/messages';
 	import { getLocale, localizeHref } from '$lib/paraglide/runtime';

@@ -9,7 +9,7 @@
 // Env vars: BCHN_RPC_URL (default http://127.0.0.1:8332), BCHN_RPC_AUTH
 // (required, format `user:password`).
 
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 interface RpcSuccess<T> {
 	result: T;
