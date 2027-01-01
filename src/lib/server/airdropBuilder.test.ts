@@ -19,8 +19,8 @@ import type { WalletUtxo } from './walletUtxos';
 const CATEGORY = '00112233445566778899aabbccddeeff0123456789abcdeffedcba9876543210';
 const SENDER_HASH = 'ff'.repeat(20);
 const MAX_TX_BYTES = 100_000;
-// Schnorr P2PKH unlocking script: two pushes, 65-byte signature + 33-byte key.
-const SCHNORR_UNLOCK_BYTES = 100;
+// Largest P2PKH unlock: two pushes, 72-byte ECDSA signature + 33-byte key.
+const MAX_UNLOCK_BYTES = 107;
 const MAX_FOLDED_DUST = 545;
 
 const address = (hash: string) =>
@@ -68,8 +68,20 @@ function buildAndCheck(total: bigint, split: SplitResult, wallet: WalletUtxo[]) 
 	});
 	assert.equal(new Set(spent).size, spent.length, 'no input is spent twice');
 	assert.deepEqual(
-		build.sourceOutputs.map((s) => [s.outpointTransactionHash, s.valueSatoshis, s.token?.amount]),
-		spent.map((u) => [u.txid, u.valueSats.toString(), u.tokenData?.amount.toString()])
+		build.sourceOutputs.map((s) => [
+			s.outpointTransactionHash,
+			s.outpointIndex,
+			s.valueSatoshis,
+			s.token?.categoryHex,
+			s.token?.amount
+		]),
+		spent.map((u) => [
+			u.txid,
+			u.vout,
+			u.valueSats.toString(),
+			u.tokenData?.categoryHex,
+			u.tokenData?.amount.toString()
+		])
 	);
 	assert.ok(build.sourceOutputs.every((s) => s.lockingBytecodeHex === lock(SENDER_HASH)));
 
@@ -105,7 +117,7 @@ function buildAndCheck(total: bigint, split: SplitResult, wallet: WalletUtxo[]) 
 	const satsIn = spent.reduce((sum, u) => sum + u.valueSats, 0n);
 	const satsOut = tx.outputs.reduce((sum, o) => sum + o.valueSatoshis, 0n);
 	assert.equal(satsIn - satsOut, BigInt(build.feeSats));
-	const signedBytes = build.unsignedTxHex.length / 2 + tx.inputs.length * SCHNORR_UNLOCK_BYTES;
+	const signedBytes = build.unsignedTxHex.length / 2 + tx.inputs.length * MAX_UNLOCK_BYTES;
 	assert.ok(build.feeSats >= signedBytes, 'fee pays at least 1 sat per signed byte');
 	assert.ok(build.feeSats <= 2 * signedBytes + MAX_FOLDED_DUST, 'fee is not inflated');
 	return { build, tx, spent, signedBytes };

@@ -15,8 +15,8 @@ const TXID_WIRE = binToHex(hexToBin(TXID).reverse());
 const KEY_HASH = '11'.repeat(20);
 const LOCK = `76a914${KEY_HASH}88ac`;
 const MAX_SUPPLY = 9223372036854775807n;
-// Schnorr P2PKH unlocking script: two pushes, 65-byte signature + 33-byte key.
-const SCHNORR_UNLOCK_BYTES = 100;
+// Largest P2PKH unlock: two pushes, 72-byte ECDSA signature + 33-byte key.
+const MAX_UNLOCK_BYTES = 107;
 const MAX_FOLDED_DUST = 545;
 
 function address(type: 'p2pkh' | 'p2pkhWithTokens' = 'p2pkh'): string {
@@ -65,7 +65,7 @@ function buildAndCheck(s: GenesisSpec) {
 	const outSats = tx.outputs.reduce((sum, o) => sum + o.valueSatoshis, 0n);
 	const extraSats = (s.extraInputs ?? []).reduce((sum, i) => sum + i.valueSats, 0);
 	assert.equal(BigInt(s.outpointSatoshis + extraSats) - outSats, BigInt(build.feeSats));
-	const signedBytes = build.unsignedTxHex.length / 2 + tx.inputs.length * SCHNORR_UNLOCK_BYTES;
+	const signedBytes = build.unsignedTxHex.length / 2 + tx.inputs.length * MAX_UNLOCK_BYTES;
 	assert.ok(build.feeSats >= signedBytes, 'fee pays at least 1 sat per signed byte');
 	assert.ok(build.feeSats <= 2 * signedBytes + MAX_FOLDED_DUST, 'fee is not inflated');
 	return { build, tx, genesis };

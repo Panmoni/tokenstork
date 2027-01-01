@@ -100,11 +100,11 @@ const ESTIMATED_INPUT_BYTES = 150;
 const ESTIMATED_OUTPUT_BYTES_PLAIN = 35;
 /**
  * The token prefix on an output adds: 1 (PREFIX_TOKEN byte) + 32
- * (category) + 1 (bitfield) + variable (amount + commitment). We
- * estimate worst-case 80 bytes for the prefix overhead. Real prefixes
- * are 35-50 typical; 80 is over-budget for safety.
+ * (category) + 1 (bitfield) + up to 41 (40-byte commitment + length)
+ * + up to 9 (amount) = 84 bytes at worst. Real prefixes are 35-50
+ * typical.
  */
-const TOKEN_PREFIX_OVERHEAD_BYTES = 80;
+const TOKEN_PREFIX_OVERHEAD_BYTES = 84;
 /**
  * Fixed tx overhead: 4 (version) + 1 (input count) + 1 (output count)
  * + 4 (locktime) = 10 bytes. Round up to 12 for safety.
@@ -214,7 +214,8 @@ export function buildGenesisTx(spec: GenesisSpec): GenesisTxBuild {
 
 	// Estimate tx size BEFORE finalizing change-output value.
 	const INPUT_BYTES = 41;
-	const SIG_BYTES = 106;
+	// Largest P2PKH unlock: two pushes, 72-byte ECDSA signature + 33-byte key.
+	const SIG_BYTES = 107;
 	const OUTPUT_BYTES_PLAIN = 34;
 	const nInputs = 1 + (spec.extraInputs?.length ?? 0);
 	const estimatedTxBytes =
