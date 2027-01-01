@@ -190,6 +190,7 @@ pnpm run dev           # Vite dev server
 pnpm run build         # production build (output in build/)
 pnpm run start         # node build  — what systemd runs
 pnpm run check         # svelte-check + tsc
+pnpm run test          # unit tests (node:test through tsx)
 pnpm run db:init       # apply db/schema.sql idempotently
 ```
 
@@ -272,6 +273,7 @@ Before opening a PR, please run:
 
 ```
 pnpm run check                         # svelte-check + tsc
+pnpm run test                          # unit tests
 pnpm run build                         # adapter-node output
 cd workers && cargo test --release --lib && cargo clippy --all-targets --release
 ```
