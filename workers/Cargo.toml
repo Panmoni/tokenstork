@@ -62,7 +62,7 @@ num-traits = "0.2"
 percent-encoding = "2"
 
 # sd_notify for the tail binary's systemd Type=notify + WatchdogSec wiring.
-sd-notify = "0.4"
+sd-notify = "0.5"
 
 # SHA-256 for content-addressing icons in the safety pipeline. Pure-Rust;
 # no native deps.
